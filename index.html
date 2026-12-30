@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>nova v4 · website admin ai · --force ./buildyou</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#040805;--surface:#0a120c;--panel:#0e1810;--ink:#e8f5e9;--dim:#9db8a4;--green:#3dff73;--lime:#b5ff4d;--copper:#d98a4b;--line:#1e3a26;--bad:#ff7a7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+header{height:54px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:10}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--green),#2ea05c);color:#040805;display:grid;place-items:center;font-weight:900}
+h1{font-size:15px;margin:0;letter-spacing:.08em}.sub{font-size:10px;color:var(--dim);letter-spacing:.1em}
+.pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:var(--green)}
+.layout{display:grid;grid-template-columns:1fr;min-height:calc(100vh - 54px)}
+@media(min-width:900px){.layout{grid-template-columns:420px 1fr}}
+.chatpane{border-right:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:620px}
+#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;max-height:62vh}
+@media(min-width:900px){#chat{max-height:none}}
+.msg{display:flex;gap:8px}.msg.me{justify-content:flex-end}
+.bubble{max-width:84%;padding:10px 14px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+.me .bubble{background:linear-gradient(135deg,var(--green),#2ea05c);color:#040805;font-weight:600;border-bottom-right-radius:3px}
+.nova .bubble{background:#3dff7310;border:1px solid var(--line);border-bottom-left-radius:3px}
+.avatar{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--green),#2ea05c);color:#040805;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+.starter{display:block;width:100%;text-align:left;background:#3dff7308;border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--ink);font:inherit;margin:5px 0}
+.composer{padding:10px 13px 13px;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:0}
+textarea,input,select{width:100%;background:#3dff7308;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--ink);font:inherit}
+button,a.btn{background:#3dff7318;border:1px solid var(--line);border-radius:9px;padding:10px 13px;color:var(--ink);font:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+button.primary{background:linear-gradient(135deg,var(--green),#2ea05c);color:#040805;font-weight:800;border:none}
+.tabs{display:flex;gap:4px;padding:6px 12px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--surface)}
+.tabs button[aria-pressed=true]{background:#3dff7322;border-color:#3dff7355;color:var(--green)}
+.panel{padding:18px;overflow:auto}.hidden{display:none!important}
+.preview{background:#fff;color:#0f0f1a;border-radius:14px;overflow:hidden}
+.preview nav{background:#040805;padding:14px 22px;display:flex;justify-content:space-between;color:#fff}
+.preview section{padding:46px 28px;text-align:center}.preview h2{font-size:34px;line-height:1.15;margin:12px auto}
+.services{display:grid;grid-template-columns:1fr;gap:14px;background:#f4f8f4}
+@media(min-width:650px){.services{grid-template-columns:repeat(3,1fr)}}
+.service{background:#fff;border-radius:14px;padding:22px;text-align:left;box-shadow:0 2px 16px #0001}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--panel)}
+.builds{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:650px){.builds{grid-template-columns:1fr 1fr}}
+label{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:12px 0 5px}
+.ok{color:var(--green)}.bad{color:var(--bad)}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:560px){#brand{display:none}header{gap:7px;padding:0 10px}}
+</style></head><body>
+<header><div class="logo">❯</div><div><h1>nova <span style="font-weight:400;color:var(--dim)">v4</span></h1><div class="sub">website admin ai · streaming · all builds</div></div>
+<span class="pill" id="status">● ONLINE</span><span class="pill" id="docCount">0 docs</span><span style="margin-left:auto" id="brand">❯ --force ./buildyou</span></header>
+
+<div class="layout">
+<section class="chatpane">
+<div id="chat" aria-live="polite"></div>
+<div class="composer"><div class="row"><textarea id="input" rows="2" class="grow" placeholder="update content, ask questions…"></textarea>
+<button id="send" class="primary">▶</button></div>
+<div class="row" style="justify-content:space-between;margin-top:6px"><span class="sub" id="brainStatus">local admin brain · enter to send</span><button id="clearHistory">clear</button></div></div>
+</section>
+
+<main>
+<nav class="tabs">
+<button data-tab="preview" aria-pressed="true">◉ Preview</button>
+<button data-tab="builds" aria-pressed="false">❯ Builds</button>
+<button data-tab="knowledge" aria-pressed="false">◈ Knowledge</button>
+<button data-tab="settings" aria-pressed="false">◆ Settings</button>
+</nav>
+
+<section id="tab-preview" class="panel"><div class="preview" id="preview"></div>
+<div class="row" style="margin-top:12px"><button id="exportSite" class="grow">Export site JSON</button><button id="resetSite" class="grow">Reset site</button></div></section>
+
+<section id="tab-builds" class="panel hidden"><h2>All connected builds</h2>
+<p class="sub">Nova’s registry plus health checks. Editing a separate deployed site still needs its source or credentials; Nova can open, monitor, note, and prepare changes for every build.</p>
+<label>Search builds<input id="buildSearch" placeholder="music, doll, stitch, tarot…"></label>
+<div class="row"><button id="checkBuilds" class="primary grow">Check all builds</button><button id="exportBuilds" class="grow">Export registry</button></div>
+<p id="buildSummary" class="sub"></p><div class="builds" id="buildList"></div>
+<div class="card"><h3>Add a build</h3><label>Name<input id="newName"></label><label>URL<input id="newUrl" placeholder="https://…"></label>
+<label>What it does<input id="newDesc"></label><button id="addBuild" class="primary" style="width:100%">Connect build</button></div>
+<div class="card"><h3>Tasks</h3><div id="tasks"></div><label>New task<input id="taskInput"></label><button id="addTask" style="width:100%">Add task</button></div>
+</section>
+
+<section id="tab-knowledge" class="panel hidden"><h2>knowledge base (rag)</h2>
+<p class="sub">Docs saved on this device. Nova retrieves matching docs by keyword when you chat — same honest RAG as original Nova, no fake embeddings claim.</p>
+<button id="toggleDoc" class="primary">+ add doc</button>
+<div id="docForm" class="card hidden"><label>Title<input id="docTitle"></label><label>Content<textarea id="docContent" rows="6" placeholder="Paste content…"></textarea></label>
+<div class="row"><button id="saveDoc" class="primary grow">save</button><button id="cancelDoc" class="grow">cancel</button></div></div>
+<div id="docs"></div></section>
+
+<section id="tab-settings" class="panel hidden"><h2>site settings</h2>
+<p class="sub">Saved on this device. Or just tell Nova in chat.</p><div id="settingsForm"></div>
+<button id="saveSettings" class="primary" style="width:100%">Save settings</button>
+<div class="card"><h3>Brain</h3><p class="sub">Local admin commands always work. Optional phone Ollama handles open questions and can return site updates; if Ollama is off, Nova falls back locally instead of reconnecting forever.</p>
+<label>Ollama model<input id="ollamaModel" value="qwen2.5:1.5b-instruct"></label></div></section>
+</main></div>
+
+<script>
+const FALLBACK_BUILDS=[
+  {
+    "name": "Stitch Voice Chat",
+    "desc": "Live Stitch voice/chat, estimator, demo mode, 14-day trial.",
+    "url": "https://stitch-voice-chat.vercel.app",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "preview": "previews/stitchdesk-merged.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "Frequency",
+    "desc": "Beat lab \u2014 make beats in the browser.",
+    "url": "https://frequency-buildyou.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "music",
+      "tool"
+    ],
+    "preview": "previews/frequency.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "Termux Agent OS",
+    "desc": "Termux agent toolkit, 60 copy-ready cards.",
+    "url": "https://termux-agent-os.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "dev",
+      "tool"
+    ],
+    "preview": "previews/termux-agent-os.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "desc": "StitchDesk toolkit for upholstery shops.",
+    "name": "StitchDesk",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "url": "https://stitch-desk-sage.vercel.app",
+    "preview": "previews/stitchdesk.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "desc": "Grid Forge growth engine + v2 growth game (Gritty Force). Demo grid/export.",
+    "name": "Grid Forge",
+    "platform": "netlify",
+    "tags": [
+      "tool",
+      "game"
+    ],
+    "url": "https://give-grow-grid.netlify.app",
+    "preview": "previews/give-grow-grid.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "AviCheck",
+    "desc": "Pet bird health scan with photo upload and vet checklist.",
+    "url": "https://avivet.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "pets",
+      "health",
+      "tool"
+    ],
+    "preview": "previews/avicheck.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "BlogForge",
+    "desc": "Minimal blog engine \u2014 seed post compares six AI models on one prompt.",
+    "url": "https://blog-buildyou.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "blog"
+    ],
+    "preview": "previews/blogforge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "Content Forge v2",
+    "desc": "Social content generator with save, searchable history and remix.",
+    "url": "https://content-force.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "content"
+    ],
+    "preview": "previews/content-forge-v2.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "AllerGerald",
+    "desc": "Menu-text allergen checker demo \u2014 flags typed ingredients only, not a safety guarantee. Always confirm with the restaurant.",
+    "url": "https://allergen-freebot.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "preview": "previews/allergerald.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Generates SOUL.md persona files for agents.",
+    "name": "Soul MD",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "tool"
+    ],
+    "url": "https://soul-md.netlify.app",
+    "preview": "previews/soul-md.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Instagram growth suite.",
+    "name": "Neural Codex Forge",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "dev"
+    ],
+    "url": "https://neural-codex-forge.netlify.app",
+    "preview": "previews/neural-codex-forge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "VOID / ExecYul executive PWA demo \u2014 planning companion, does not autonomously execute tasks.",
+    "name": "ExecYul",
+    "platform": "netlify",
+    "tags": [
+      "pwa",
+      "tool"
+    ],
+    "url": "https://execyul.netlify.app",
+    "preview": "previews/execyul.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "StitchDesk bot front end.",
+    "name": "StitchBot",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "bot"
+    ],
+    "url": "https://stitch-bot.netlify.app",
+    "preview": "previews/stitchbot.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Scotch and stash tracker.",
+    "name": "Scotch n Stash",
+    "platform": "netlify",
+    "tags": [
+      "tool"
+    ],
+    "url": "https://scotchnstash.netlify.app",
+    "preview": "previews/scotch-n-stash.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Della tarot reading app.",
+    "name": "Della Tarot",
+    "platform": "netlify",
+    "tags": [
+      "tarot",
+      "witchy"
+    ],
+    "url": "https://della-tarot.netlify.app",
+    "preview": "previews/della-tarot.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "First Della build.",
+    "name": "v1 Della",
+    "platform": "netlify",
+    "tags": [
+      "ai"
+    ],
+    "url": "https://v1della.netlify.app",
+    "preview": "previews/v1-della.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "COMELIEN shape-shifter game.",
+    "name": "Camo Lizard",
+    "platform": "netlify",
+    "tags": [
+      "game"
+    ],
+    "url": "https://camo-lizard.netlify.app",
+    "preview": "previews/camo-lizard.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Frankensprite local RAG companion.",
+    "name": "Sprite Frank",
+    "platform": "netlify",
+    "tags": [
+      "game"
+    ],
+    "url": "https://sprite-frank.netlify.app",
+    "preview": "previews/sprite-frank.jpg",
+    "status": "Local Ollama"
+  },
+  {
+    "desc": "Della says \u2014 doll voice app.",
+    "name": "Della Says",
+    "platform": "netlify",
+    "tags": [
+      "ai"
+    ],
+    "url": "https://dellasays.netlify.app",
+    "preview": "previews/della-says.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Marketing tool.",
+    "name": "Marketing-ish",
+    "platform": "netlify",
+    "tags": [
+      "business"
+    ],
+    "url": "https://marketing-ish.netlify.app",
+    "preview": "previews/marketing-ish.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "SHINE rag-baby cyber doll.",
+    "name": "Shine Cyber Doll",
+    "platform": "netlify",
+    "tags": [
+      "dollhouse"
+    ],
+    "url": "https://shine-cyber-doll.netlify.app",
+    "preview": "previews/shine-cyber-doll.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Caption generator.",
+    "name": "Caption That",
+    "platform": "netlify",
+    "tags": [
+      "tool",
+      "dollhouse"
+    ],
+    "url": "https://caption-that.netlify.app",
+    "preview": "previews/caption-that.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "StitchDesk concept front end \u2014 demo only, no live phone answering.",
+    "name": "AI Upholstery Receptionist",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "url": "https://ai-stitchdesk-upholstery-receptionist.netlify.app",
+    "preview": "previews/ai-upholstery-receptionist.jpg",
+    "status": "Concept"
+  },
+  {
+    "desc": "FACTORY--FORCE SHINE root constitution.",
+    "name": "Factory Force Drab",
+    "platform": "vercel",
+    "tags": [
+      "tool"
+    ],
+    "url": "https://factory-force-drab.vercel.app",
+    "preview": "previews/factory-force-drab.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Web extraction engine \u2014 paste a URL, extract colours, type, components, UX patterns.",
+    "name": "EyeCode Exe",
+    "platform": "vercel",
+    "tags": [
+      "dev"
+    ],
+    "url": "https://eyecode-exe.vercel.app",
+    "preview": "previews/eyecode-exe.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Force Forge builder.",
+    "name": "Force Forge",
+    "platform": "vercel",
+    "tags": [
+      "dev"
+    ],
+    "url": "https://force-forge.vercel.app",
+    "preview": "previews/force-forge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "--force ./buildyou brand site.",
+    "name": "BuildYou Site",
+    "platform": "vercel",
+    "tags": [
+      "brand"
+    ],
+    "url": "https://buildyou-site.vercel.app",
+    "preview": "previews/buildyou-site.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Atelier payments for upholstery work.",
+    "name": "Upholstery Payments",
+    "platform": "vercel",
+    "tags": [
+      "business"
+    ],
+    "url": "https://upholstery-payments.vercel.app",
+    "preview": "previews/upholstery-payments.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "AI replies to business reviews.",
+    "name": "AI Review Responder",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "url": "https://ai-review-responder-three.vercel.app",
+    "preview": "previews/ai-review-responder.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Upholstery showcase concept site \u2014 sample gallery, not a 24/7 AI receptionist.",
+    "name": "Art of Upholstery",
+    "platform": "vercel",
+    "tags": [
+      "business"
+    ],
+    "url": "https://art-of-upholstery.vercel.app",
+    "preview": "previews/art-of-upholstery.jpg",
+    "status": "Concept"
+  },
+  {
+    "desc": "Body-double focus buddy with pixel friend and Mochi.",
+    "name": "Focus Fairy Buddy",
+    "platform": "vercel",
+    "tags": [
+      "adhd",
+      "tool"
+    ],
+    "url": "https://focus-fairy-buddy.vercel.app",
+    "preview": "previews/focus-fairy-buddy.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Budgie mood reader.",
+    "name": "Jungle Budgie",
+    "platform": "vercel",
+    "tags": [
+      "game"
+    ],
+    "url": "https://jungle-budgie.vercel.app",
+    "preview": "previews/jungle-budgie.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Voice intelligence studio.",
+    "name": "VoxCraft",
+    "platform": "vercel",
+    "tags": [
+      "ai"
+    ],
+    "url": "https://voxcraft-five.vercel.app",
+    "preview": "previews/voxcraft.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "ShipIt web app.",
+    "name": "ShipIt Web",
+    "platform": "vercel",
+    "tags": [
+      "dev"
+    ],
+    "url": "https://shipit-web.vercel.app",
+    "preview": "previews/shipit-web.jpg",
+    "status": "Unproven"
+  },
+  {
+    "desc": "Privacy-check demo \u2014 can suggest things to inspect, cannot prove a room is safe or camera-free.",
+    "name": "SafeSpace Pro",
+    "platform": "vercel",
+    "tags": [
+      "security",
+      "tool"
+    ],
+    "url": "https://safespace-pro.vercel.app",
+    "preview": "previews/safespace-pro.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Cat mood reader from meows.",
+    "name": "Cat Mood",
+    "platform": "vercel",
+    "tags": [
+      "game"
+    ],
+    "url": "https://cat-mood.vercel.app",
+    "preview": "previews/cat-mood.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Creative Factory business-card designer.",
+    "name": "Business Card",
+    "platform": "vercel",
+    "tags": [
+      "brand"
+    ],
+    "url": "https://business-card-cfs.vercel.app",
+    "preview": "previews/business-card.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Voice stress analysis, local Ollama option.",
+    "name": "VERITEX",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "security",
+      "tool"
+    ],
+    "url": "https://veritex-pied.vercel.app",
+    "preview": "previews/veritex.jpg",
+    "status": "Local Ollama"
+  },
+  {
+    "desc": "--force ./buildyou problem solver.",
+    "name": "Problem Solver",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "adhd",
+      "tool"
+    ],
+    "url": "https://problem-solver-ten-blue.vercel.app",
+    "preview": "previews/problem-solver.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "RAG scaffold enhancer studio.",
+    "name": "OPERATE RAG Studio",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "dev"
+    ],
+    "url": "https://operate-rag.vercel.app",
+    "preview": "previews/operate-rag.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Digital footprint and self-audit workstation.",
+    "name": "OSINT Workstation",
+    "platform": "vercel",
+    "tags": [
+      "security",
+      "tool"
+    ],
+    "url": "https://osint-workstation.vercel.app",
+    "preview": "previews/osint-workstation.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Always-on build admin: registry, health, commands, notes.",
+    "name": "NOVA v3",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "dev"
+    ],
+    "url": "https://nova-buildyou.netlify.app",
+    "preview": "previews/nova-v2.jpg",
+    "status": "Live"
+  },
+  {
+    "name": "Della Effect",
+    "desc": "Six-sister Della protocol with AI router.",
+    "url": "https://della-effect.vercel.app",
+    "platform": "vercel",
+    "tags": [
+      "ai"
+    ],
+    "preview": "previews/della-effect.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "ExecYul Body Double",
+    "desc": "ADHD body-doubling focus companion with Mochi.",
+    "url": "https://creativefactoryops-yules.github.io/mochi.adhd/",
+    "platform": "github",
+    "tags": [
+      "adhd",
+      "tool"
+    ],
+    "preview": "previews/execyul-body-double.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "BOT FORGE",
+    "desc": "Telegram-bot builder toolkit.",
+    "url": "https://buildyou-bots.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "bot"
+    ],
+    "preview": "previews/bot-forge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "AI Agent Doll Forge",
+    "desc": "Cyber-mystic BJD summoner + local tarot oracle.",
+    "url": "https://ai-agent-doll-forge-buildyou.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "doll",
+      "tarot"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "Ollama Model Studio",
+    "desc": "Phone Ollama model chat, pull, create, delete.",
+    "url": "https://ollama-model-studio-buildyou.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "ollama",
+      "termux",
+      "tool"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "Factory Companions",
+    "desc": "Companion dolls on phone Ollama.",
+    "url": "https://creativefactoryops-yules.github.io/factory-companions",
+    "platform": "github",
+    "tags": [
+      "doll",
+      "ollama"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "Creative Factory Dashboard",
+    "desc": "Image studio + terminal dashboard.",
+    "url": "https://creative-factory-dashboard.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "image",
+      "tool"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "APKFORGE",
+    "desc": "App generator + icon studio.",
+    "url": "https://apkforge-enhanced.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "apk",
+      "tool"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "force-folio",
+    "desc": "Portfolio registry Nova reads live.",
+    "url": "https://force-folio.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "portfolio"
+    ],
+    "status": "Live"
+  }
+];
+const DEFAULT_SITE={settings:{brandName:"--force ./buildyou",tagline:"rm -rf doubt",primaryColor:"#3DFF73",accentColor:"#b5ff4d",email:"forcebuildyou@gmail.com",phone:"",address:""},
+hero:{heading:"Terminal Forest Websites",subheading:"AI-managed sites. Chat to update. Live in seconds.",ctaText:"Get Started",ctaSecondary:"See How"},
+about:{heading:"About",body:"NOVA is an AI website admin. Talk to it, and your site updates in real time.",highlight:"Local-first · Private · Streaming"},
+services:[{icon:"❯",title:"Chat Updates",description:"Tell NOVA what to change. It updates your site live."},{icon:"◈",title:"RAG Knowledge",description:"Feed it docs. It retrieves context automatically."},{icon:"◆",title:"Streaming",description:"Replies stream word-by-word."}],
+contact:{heading:"Let's Build",subtext:"Ready? Talk to NOVA.",buttonText:"Start Chatting"},_meta:{version:1,updatedAt:new Date().toISOString()}};
+let site=JSON.parse(localStorage.getItem('nova-site')||'null')||structuredClone(DEFAULT_SITE);
+let docs=JSON.parse(localStorage.getItem('nova-docs')||'[]');
+let history=JSON.parse(localStorage.getItem('nova-history')||'[]');
+let customBuilds=JSON.parse(localStorage.getItem('nova-custom-builds')||'[]');
+let tasks=JSON.parse(localStorage.getItem('nova-tasks')||'[]');
+let builds=[],health={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function saveAll(){localStorage.setItem('nova-site',JSON.stringify(site));localStorage.setItem('nova-docs',JSON.stringify(docs));localStorage.setItem('nova-history',JSON.stringify(history.slice(-60)))}
+function applyPatch(path,value){const keys=path.split('.');let cur=site;for(let i=0;i<keys.length-1;i++){const k=isNaN(keys[i])?keys[i]:+keys[i];if(cur[k]==null)cur[k]=isNaN(keys[i+1])?{}:[];cur=cur[k]}const last=keys[keys.length-1];cur[isNaN(last)?last:+last]=value;
+ site._meta={version:(site._meta?.version||0)+1,updatedAt:new Date().toISOString()};saveAll();renderSite();renderSettings()}
+function renderSite(){const s=site,pc=s.settings.primaryColor,ac=s.settings.accentColor;$('brand').textContent='❯ '+s.settings.brandName;
+ $('preview').innerHTML=`<nav style="border-bottom:2px solid ${esc(pc)}"><b style="color:${esc(pc)}">${esc(s.settings.brandName)}</b><span>About&nbsp;&nbsp;Services&nbsp;&nbsp;Contact</span></nav>
+ <section style="background:linear-gradient(160deg,${esc(pc)}22,${esc(ac)}11)"><span class="pill">${esc(s.settings.tagline)}</span><h2>${esc(s.hero.heading)}</h2><p>${esc(s.hero.subheading)}</p>
+ <button style="background:#040805;color:${esc(pc)};border:2px solid ${esc(pc)}">${esc(s.hero.ctaText)}</button> <button>${esc(s.hero.ctaSecondary)}</button></section>
+ <section style="text-align:left;max-width:780px;margin:auto"><h2 style="font-size:26px;margin-left:0">${esc(s.about.heading)}</h2><p>${esc(s.about.body)}</p><span class="pill">${esc(s.about.highlight)}</span></section>
+ <section class="services">${s.services.map(x=>`<article class="service" style="border-top:3px solid ${esc(pc)}"><div style="font-size:24px">${esc(x.icon)}</div><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p></article>`).join('')}</section>
+ <section style="background:#040805;color:#fff"><h2 style="color:${esc(pc)}">${esc(s.contact.heading)}</h2><p>${esc(s.contact.subtext)}</p><button style="background:${esc(pc)};color:#040805;font-weight:800">${esc(s.contact.buttonText)}</button>
+ <p>${esc(s.settings.email)} ${esc(s.settings.phone)} ${esc(s.settings.address)}</p></section>`}
+function renderDocs(){$('docCount').textContent=docs.length+' docs';
+ $('docs').innerHTML=docs.length?docs.map(d=>`<div class="card"><b>◈ ${esc(d.title)}</b><p>${esc(d.content.slice(0,180))}…</p><span class="sub">${d.content.length} chars</span> <button data-del-doc="${d.id}">delete</button></div>`).join(''):'<div class="card">no documents yet<br><span class="sub">add brand guidelines, product info, faqs.</span></div>';
+ document.querySelectorAll('[data-del-doc]').forEach(b=>b.onclick=()=>{docs=docs.filter(d=>d.id!==b.dataset.delDoc);saveAll();renderDocs()})}
+function renderSettings(){const fields=[['brandName','brand name'],['tagline','tagline'],['email','email'],['phone','phone'],['address','address'],['primaryColor','primary color'],['accentColor','accent color']];
+ $('settingsForm').innerHTML=fields.map(([k,label])=>`<label>${label}<input data-setting="${k}" type="${k.includes('Color')?'color':'text'}" value="${esc(site.settings[k]||'')}"></label>`).join('')}
+async function loadBuilds(){let live=null;try{const r=await fetch('registry.json',{cache:'no-store'});if(r.ok)live=await r.json()}catch(e){}
+ builds=[...(Array.isArray(live)&&live.length?live:FALLBACK_BUILDS),...customBuilds];renderBuilds()}
+function renderBuilds(){const q=$('buildSearch').value.trim().toLowerCase();const shown=builds.filter(b=>!q||JSON.stringify(b).toLowerCase().includes(q));
+ $('buildSummary').textContent=builds.length+' connected · '+shown.length+' shown · '+Object.values(health).filter(v=>v==='reachable').length+' reachable · '+Object.values(health).filter(v=>v==='unreachable').length+' unreachable';
+ $('buildList').innerHTML=shown.map(b=>`<article class="card"><b style="color:var(--green)">${esc(b.name)}</b><br><span class="pill">${esc(b.status||'Live')}</span> <span class="pill ${health[b.url]==='reachable'?'ok':health[b.url]==='unreachable'?'bad':''}">${esc(health[b.url]||'unchecked')}</span><p>${esc(b.desc||'')}</p><div class="row"><a class="btn grow" href="${esc(b.url)}" target="_blank" rel="noopener">Open</a><button data-copy="${esc(b.url)}">Copy</button><button data-build-task="${esc(b.name)}">Task</button></div></article>`).join('');
+ document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy));
+ document.querySelectorAll('[data-build-task]').forEach(b=>b.onclick=()=>{tasks.push('Check '+b.dataset.buildTask);saveTasks()})}
+async function checkBuilds(){streamSay('checking '+builds.length+' build addresses. reachable means the address answered, not that every internal button works.');
+ for(let i=0;i<builds.length;i+=6){await Promise.all(builds.slice(i,i+6).map(async b=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),7000);
+  try{await fetch(b.url,{mode:'no-cors',cache:'no-store',signal:c.signal});health[b.url]='reachable'}catch(e){health[b.url]='unreachable'}finally{clearTimeout(t)}}));renderBuilds()}
+ const bad=builds.filter(b=>health[b.url]==='unreachable');streamSay(bad.length?'unreachable right now:\n'+bad.map(b=>'• '+b.name+' — '+b.url).join('\n'):'every connected build address answered.')}
+function renderTasks(){$('tasks').innerHTML=tasks.length?tasks.map((t,i)=>`<div class="row"><span class="grow">${esc(t)}</span><button data-done="${i}">Done</button></div>`).join(''):'<p class="sub">No tasks.</p>';
+ document.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{tasks.splice(+b.dataset.done,1);saveTasks()})}
+function saveTasks(){localStorage.setItem('nova-tasks',JSON.stringify(tasks));renderTasks()}
+function addMsg(text,who){const wrap=document.createElement('div');wrap.className='msg '+who;
+ wrap.innerHTML=(who==='nova'?'<div class="avatar">❯</div>':'')+'<div class="bubble"></div>';wrap.querySelector('.bubble').textContent=text;$('chat').appendChild(wrap);$('chat').scrollTop=$('chat').scrollHeight;return wrap.querySelector('.bubble')}
+async function streamSay(text){const bubble=addMsg('','nova');const words=text.split(/(\s+)/);let out='';
+ for(const w of words){out+=w;bubble.textContent=out;$('chat').scrollTop=$('chat').scrollHeight;await new Promise(r=>setTimeout(r,12))}
+ history.push({role:'assistant',content:text});saveAll()}
+function rag(query){const words=query.toLowerCase().split(/\s+/).filter(w=>w.length>3);
+ return docs.map(d=>({...d,score:words.reduce((s,w)=>s+(d.content.toLowerCase().includes(w)?1:0),0)})).filter(d=>d.score>0).sort((a,b)=>b.score-a.score).slice(0,3)}
+function localAdmin(q){
+ const t=q.toLowerCase();let m;
+ const rules=[
+  [/change (?:the )?heading to (.+)/i,'hero.heading'],[/change (?:the )?subheading to (.+)/i,'hero.subheading'],
+  [/change (?:the )?tagline to (.+)/i,'settings.tagline'],[/change (?:the )?brand(?: name)? to (.+)/i,'settings.brandName'],
+  [/change (?:the )?email to (.+)/i,'settings.email'],[/change (?:the )?phone to (.+)/i,'settings.phone'],
+  [/change (?:the )?address to (.+)/i,'settings.address'],[/change (?:the )?about(?: text| body)? to (.+)/i,'about.body'],
+  [/change (?:the )?contact heading to (.+)/i,'contact.heading'],[/change (?:the )?button to (.+)/i,'contact.buttonText']];
+ for(const [re,path] of rules){m=q.match(re);if(m){applyPatch(path,m[1].trim().replace(/^["']|["']$/g,''));return 'done. '+path+' is now “'+m[1].trim()+'”. preview updated and saved on this device. next: check the preview tab, then export site JSON when ready.'}}
+ m=q.match(/change (?:the )?(primary|accent) colou?r to (#[0-9a-f]{6})/i);
+ if(m){const path=m[1].toLowerCase()==='primary'?'settings.primaryColor':'settings.accentColor';applyPatch(path,m[2]);return 'done. '+path+' is now '+m[2]+'. preview updated.'}
+ if(t.includes('make it copper')){applyPatch('settings.primaryColor','#d98a4b');applyPatch('settings.accentColor','#b6ff2e');return 'done. copper primary, acid accent. very you.'}
+ if(t==='status'||t.includes('check all')||t.includes('health')){checkBuilds();return null}
+ if(t.startsWith('list')||t.startsWith('show')){const term=t.replace(/^(list|show)\s*/,'');const shown=builds.filter(b=>!term||JSON.stringify(b).toLowerCase().includes(term));
+  return shown.length+' builds:\n'+shown.slice(0,30).map(b=>'• '+b.name+' — '+b.url).join('\n')}
+ if(t.startsWith('open ')){const b=builds.find(x=>t.includes(x.name.toLowerCase()));if(b){window.open(b.url,'_blank','noopener');return 'opening '+b.name+': '+b.url}return 'i could not match that build. try list, then the exact name.'}
+ if(t.startsWith('add task ')){tasks.push(q.slice(9));saveTasks();return 'task saved: '+q.slice(9)}
+ if(t.includes('what needs work')){const weak=builds.filter(b=>/concept|unproven|offline|local/i.test(b.status||''));
+  return 'honesty queue first:\n'+weak.map(b=>'• '+b.name+' — '+b.status).join('\n')+'\nthen run status and fix unreachable builds.'}
+ const hits=rag(q);if(hits.length)return 'from your knowledge base:\n\n'+hits.map(d=>'◈ '+d.title+'\n'+d.content.slice(0,500)).join('\n\n');
+ return null;
+}
+async function ollama(q){
+ const hits=rag(q);const ctx=hits.length?'\nRETRIEVED DOCS:\n'+hits.map(d=>d.title+': '+d.content.slice(0,800)).join('\n'):'';
+ const r=await fetch('http://localhost:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+  model:$('ollamaModel').value,stream:false,options:{num_ctx:2048},messages:[
+   {role:'system',content:'You are NOVA, Yules website admin. Current site JSON: '+JSON.stringify(site)+' Connected builds: '+builds.map(b=>b.name).join(', ')+ctx+' If user wants a site change, end with <site_update>{"path":"value"}</site_update>. Paths: settings.brandName, settings.tagline, settings.primaryColor, settings.accentColor, settings.email, settings.phone, settings.address, hero.heading, hero.subheading, hero.ctaText, hero.ctaSecondary, about.heading, about.body, about.highlight, services.0.title, services.0.description, contact.heading, contact.subtext, contact.buttonText.'},
+   ...history.slice(-12),{role:'user',content:q}]})});
+ if(!r.ok)throw new Error('Ollama '+r.status);const d=await r.json();let text=d.message?.content||'';
+ const match=text.match(/<site_update>([\s\S]*?)<\/site_update>/);
+ if(match){try{const updates=JSON.parse(match[1]);for(const [p,v] of Object.entries(updates))applyPatch(p,v)}catch(e){}}
+ return text.replace(/<site_update>[\s\S]*?<\/site_update>/,'').trim();
+}
+async function send(raw){
+ const q=(raw??$('input').value).trim();if(!q)return;$('input').value='';addMsg(q,'me');history.push({role:'user',content:q});saveAll();
+ const local=localAdmin(q);if(local)return streamSay(local);if(local===null&&(q.toLowerCase()==='status'||q.toLowerCase().includes('check all')))return;
+ try{const a=await ollama(q);if(a)return streamSay(a)}catch(e){}
+ return streamSay('i am online. i can edit this site by chat, search your docs, and manage '+builds.length+' connected builds.\ntry: “change the heading to …” · “make it copper” · “status” · “list music” · “open Frequency” · “what needs work”.\nfor open-ended ai answers, start phone ollama in termux; i will use it automatically.');
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+ ['preview','builds','knowledge','settings'].forEach(n=>$('tab-'+n).classList.toggle('hidden',n!==b.dataset.tab))});
+$('send').onclick=()=>send();$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('clearHistory').onclick=()=>{history=[];saveAll();$('chat').innerHTML='';welcome()};
+$('toggleDoc').onclick=()=>$('docForm').classList.toggle('hidden');$('cancelDoc').onclick=()=>$('docForm').classList.add('hidden');
+$('saveDoc').onclick=()=>{const title=$('docTitle').value.trim(),content=$('docContent').value.trim();if(!title||!content)return;
+ docs.push({id:Date.now().toString(),title,content});saveAll();renderDocs();$('docForm').classList.add('hidden');streamSay('saved “'+title+'” to knowledge. i can retrieve it in chat now.')};
+$('saveSettings').onclick=()=>{document.querySelectorAll('[data-setting]').forEach(i=>site.settings[i.dataset.setting]=i.value);
+ site._meta={version:(site._meta?.version||0)+1,updatedAt:new Date().toISOString()};saveAll();renderSite();streamSay('settings saved. preview updated.')};
+$('exportSite').onclick=()=>download(JSON.stringify(site,null,2),'nova-site.json');
+$('resetSite').onclick=()=>{if(confirm('Reset the preview site to original Nova defaults?')){site=structuredClone(DEFAULT_SITE);saveAll();renderSite();renderSettings()}};
+$('checkBuilds').onclick=checkBuilds;$('buildSearch').oninput=renderBuilds;
+$('exportBuilds').onclick=()=>download(JSON.stringify(builds,null,2),'nova-build-registry.json');
+$('addBuild').onclick=()=>{const name=$('newName').value.trim(),url=$('newUrl').value.trim();if(!name||!/^https?:\/\//.test(url))return;
+ const b={name,url,desc:$('newDesc').value.trim(),platform:'custom',status:'Live',tags:['custom']};customBuilds.push(b);localStorage.setItem('nova-custom-builds',JSON.stringify(customBuilds));builds.push(b);renderBuilds();streamSay(name+' connected to nova on this device.')};
+$('addTask').onclick=()=>{if($('taskInput').value.trim()){tasks.push($('taskInput').value.trim());$('taskInput').value='';saveTasks()}};
+function download(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;a.click()}
+function welcome(){addMsg('❯ hello\n\ni’m nova — your ai website admin. replies stream live. every change saves instantly.\n\ni kept the original job: chat updates, live preview, knowledge docs, and settings. i also carry all '+builds.length+' connected builds now.\n\ntry saying…','nova');
+ ['Change the heading to Terminal Forest Websites','Make it copper','Status','List music','What needs work'].forEach(s=>{const b=document.createElement('button');b.className='starter';b.textContent=s;b.onclick=()=>send(s);$('chat').appendChild(b)})}
+renderSite();renderDocs();renderSettings();renderTasks();loadBuilds().then(welcome);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>

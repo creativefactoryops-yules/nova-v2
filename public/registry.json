@@ -1,0 +1,598 @@
+[
+  {
+    "name": "Stitch Voice Chat",
+    "desc": "Live Stitch voice/chat, estimator, demo mode, 14-day trial.",
+    "url": "https://stitch-voice-chat.vercel.app",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "preview": "previews/stitchdesk-merged.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "Frequency",
+    "desc": "Beat lab \u2014 make beats in the browser.",
+    "url": "https://frequency-buildyou.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "music",
+      "tool"
+    ],
+    "preview": "previews/frequency.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "Termux Agent OS",
+    "desc": "Termux agent toolkit, 60 copy-ready cards.",
+    "url": "https://termux-agent-os.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "dev",
+      "tool"
+    ],
+    "preview": "previews/termux-agent-os.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "desc": "StitchDesk toolkit for upholstery shops.",
+    "name": "StitchDesk",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "url": "https://stitch-desk-sage.vercel.app",
+    "preview": "previews/stitchdesk.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "desc": "Grid Forge growth engine + v2 growth game (Gritty Force). Demo grid/export.",
+    "name": "Grid Forge",
+    "platform": "netlify",
+    "tags": [
+      "tool",
+      "game"
+    ],
+    "url": "https://give-grow-grid.netlify.app",
+    "preview": "previews/give-grow-grid.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "AviCheck",
+    "desc": "Pet bird health scan with photo upload and vet checklist.",
+    "url": "https://avivet.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "pets",
+      "health",
+      "tool"
+    ],
+    "preview": "previews/avicheck.jpg",
+    "status": "Live demo",
+    "featured": true
+  },
+  {
+    "name": "BlogForge",
+    "desc": "Minimal blog engine \u2014 seed post compares six AI models on one prompt.",
+    "url": "https://blog-buildyou.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "blog"
+    ],
+    "preview": "previews/blogforge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "Content Forge v2",
+    "desc": "Social content generator with save, searchable history and remix.",
+    "url": "https://content-force.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "content"
+    ],
+    "preview": "previews/content-forge-v2.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "AllerGerald",
+    "desc": "Menu-text allergen checker demo \u2014 flags typed ingredients only, not a safety guarantee. Always confirm with the restaurant.",
+    "url": "https://allergen-freebot.netlify.app/",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "preview": "previews/allergerald.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Generates SOUL.md persona files for agents.",
+    "name": "Soul MD",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "tool"
+    ],
+    "url": "https://soul-md.netlify.app",
+    "preview": "previews/soul-md.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Instagram growth suite.",
+    "name": "Neural Codex Forge",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "dev"
+    ],
+    "url": "https://neural-codex-forge.netlify.app",
+    "preview": "previews/neural-codex-forge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "VOID / ExecYul executive PWA demo \u2014 planning companion, does not autonomously execute tasks.",
+    "name": "ExecYul",
+    "platform": "netlify",
+    "tags": [
+      "pwa",
+      "tool"
+    ],
+    "url": "https://execyul.netlify.app",
+    "preview": "previews/execyul.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "StitchDesk bot front end.",
+    "name": "StitchBot",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "bot"
+    ],
+    "url": "https://stitch-bot.netlify.app",
+    "preview": "previews/stitchbot.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Scotch and stash tracker.",
+    "name": "Scotch n Stash",
+    "platform": "netlify",
+    "tags": [
+      "tool"
+    ],
+    "url": "https://scotchnstash.netlify.app",
+    "preview": "previews/scotch-n-stash.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Della tarot reading app.",
+    "name": "Della Tarot",
+    "platform": "netlify",
+    "tags": [
+      "tarot",
+      "witchy"
+    ],
+    "url": "https://della-tarot.netlify.app",
+    "preview": "previews/della-tarot.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "First Della build.",
+    "name": "v1 Della",
+    "platform": "netlify",
+    "tags": [
+      "ai"
+    ],
+    "url": "https://v1della.netlify.app",
+    "preview": "previews/v1-della.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "COMELIEN shape-shifter game.",
+    "name": "Camo Lizard",
+    "platform": "netlify",
+    "tags": [
+      "game"
+    ],
+    "url": "https://camo-lizard.netlify.app",
+    "preview": "previews/camo-lizard.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Frankensprite local RAG companion.",
+    "name": "Sprite Frank",
+    "platform": "netlify",
+    "tags": [
+      "game"
+    ],
+    "url": "https://sprite-frank.netlify.app",
+    "preview": "previews/sprite-frank.jpg",
+    "status": "Local Ollama"
+  },
+  {
+    "desc": "Della says \u2014 doll voice app.",
+    "name": "Della Says",
+    "platform": "netlify",
+    "tags": [
+      "ai"
+    ],
+    "url": "https://dellasays.netlify.app",
+    "preview": "previews/della-says.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Marketing tool.",
+    "name": "Marketing-ish",
+    "platform": "netlify",
+    "tags": [
+      "business"
+    ],
+    "url": "https://marketing-ish.netlify.app",
+    "preview": "previews/marketing-ish.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "SHINE rag-baby cyber doll.",
+    "name": "Shine Cyber Doll",
+    "platform": "netlify",
+    "tags": [
+      "dollhouse"
+    ],
+    "url": "https://shine-cyber-doll.netlify.app",
+    "preview": "previews/shine-cyber-doll.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Caption generator.",
+    "name": "Caption That",
+    "platform": "netlify",
+    "tags": [
+      "tool",
+      "dollhouse"
+    ],
+    "url": "https://caption-that.netlify.app",
+    "preview": "previews/caption-that.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "StitchDesk concept front end \u2014 demo only, no live phone answering.",
+    "name": "AI Upholstery Receptionist",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "url": "https://ai-stitchdesk-upholstery-receptionist.netlify.app",
+    "preview": "previews/ai-upholstery-receptionist.jpg",
+    "status": "Concept"
+  },
+  {
+    "desc": "FACTORY--FORCE SHINE root constitution.",
+    "name": "Factory Force Drab",
+    "platform": "vercel",
+    "tags": [
+      "tool"
+    ],
+    "url": "https://factory-force-drab.vercel.app",
+    "preview": "previews/factory-force-drab.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Web extraction engine \u2014 paste a URL, extract colours, type, components, UX patterns.",
+    "name": "EyeCode Exe",
+    "platform": "vercel",
+    "tags": [
+      "dev"
+    ],
+    "url": "https://eyecode-exe.vercel.app",
+    "preview": "previews/eyecode-exe.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Force Forge builder.",
+    "name": "Force Forge",
+    "platform": "vercel",
+    "tags": [
+      "dev"
+    ],
+    "url": "https://force-forge.vercel.app",
+    "preview": "previews/force-forge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "--force ./buildyou brand site.",
+    "name": "BuildYou Site",
+    "platform": "vercel",
+    "tags": [
+      "brand"
+    ],
+    "url": "https://buildyou-site.vercel.app",
+    "preview": "previews/buildyou-site.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Atelier payments for upholstery work.",
+    "name": "Upholstery Payments",
+    "platform": "vercel",
+    "tags": [
+      "business"
+    ],
+    "url": "https://upholstery-payments.vercel.app",
+    "preview": "previews/upholstery-payments.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "AI replies to business reviews.",
+    "name": "AI Review Responder",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "business"
+    ],
+    "url": "https://ai-review-responder-three.vercel.app",
+    "preview": "previews/ai-review-responder.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Upholstery showcase concept site \u2014 sample gallery, not a 24/7 AI receptionist.",
+    "name": "Art of Upholstery",
+    "platform": "vercel",
+    "tags": [
+      "business"
+    ],
+    "url": "https://art-of-upholstery.vercel.app",
+    "preview": "previews/art-of-upholstery.jpg",
+    "status": "Concept"
+  },
+  {
+    "desc": "Body-double focus buddy with pixel friend and Mochi.",
+    "name": "Focus Fairy Buddy",
+    "platform": "vercel",
+    "tags": [
+      "adhd",
+      "tool"
+    ],
+    "url": "https://focus-fairy-buddy.vercel.app",
+    "preview": "previews/focus-fairy-buddy.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Budgie mood reader.",
+    "name": "Jungle Budgie",
+    "platform": "vercel",
+    "tags": [
+      "game"
+    ],
+    "url": "https://jungle-budgie.vercel.app",
+    "preview": "previews/jungle-budgie.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Voice intelligence studio.",
+    "name": "VoxCraft",
+    "platform": "vercel",
+    "tags": [
+      "ai"
+    ],
+    "url": "https://voxcraft-five.vercel.app",
+    "preview": "previews/voxcraft.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "ShipIt web app.",
+    "name": "ShipIt Web",
+    "platform": "vercel",
+    "tags": [
+      "dev"
+    ],
+    "url": "https://shipit-web.vercel.app",
+    "preview": "previews/shipit-web.jpg",
+    "status": "Unproven"
+  },
+  {
+    "desc": "Privacy-check demo \u2014 can suggest things to inspect, cannot prove a room is safe or camera-free.",
+    "name": "SafeSpace Pro",
+    "platform": "vercel",
+    "tags": [
+      "security",
+      "tool"
+    ],
+    "url": "https://safespace-pro.vercel.app",
+    "preview": "previews/safespace-pro.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Cat mood reader from meows.",
+    "name": "Cat Mood",
+    "platform": "vercel",
+    "tags": [
+      "game"
+    ],
+    "url": "https://cat-mood.vercel.app",
+    "preview": "previews/cat-mood.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Creative Factory business-card designer.",
+    "name": "Business Card",
+    "platform": "vercel",
+    "tags": [
+      "brand"
+    ],
+    "url": "https://business-card-cfs.vercel.app",
+    "preview": "previews/business-card.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Voice stress analysis, local Ollama option.",
+    "name": "VERITEX",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "security",
+      "tool"
+    ],
+    "url": "https://veritex-pied.vercel.app",
+    "preview": "previews/veritex.jpg",
+    "status": "Local Ollama"
+  },
+  {
+    "desc": "--force ./buildyou problem solver.",
+    "name": "Problem Solver",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "adhd",
+      "tool"
+    ],
+    "url": "https://problem-solver-ten-blue.vercel.app",
+    "preview": "previews/problem-solver.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "RAG scaffold enhancer studio.",
+    "name": "OPERATE RAG Studio",
+    "platform": "vercel",
+    "tags": [
+      "ai",
+      "dev"
+    ],
+    "url": "https://operate-rag.vercel.app",
+    "preview": "previews/operate-rag.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Digital footprint and self-audit workstation.",
+    "name": "OSINT Workstation",
+    "platform": "vercel",
+    "tags": [
+      "security",
+      "tool"
+    ],
+    "url": "https://osint-workstation.vercel.app",
+    "preview": "previews/osint-workstation.jpg",
+    "status": "Live demo"
+  },
+  {
+    "desc": "Always-on build admin: registry, health, commands, notes.",
+    "name": "NOVA v3",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "dev"
+    ],
+    "url": "https://nova-buildyou.netlify.app",
+    "preview": "previews/nova-v2.jpg",
+    "status": "Live"
+  },
+  {
+    "name": "Della Effect",
+    "desc": "Six-sister Della protocol with AI router.",
+    "url": "https://della-effect.vercel.app",
+    "platform": "vercel",
+    "tags": [
+      "ai"
+    ],
+    "preview": "previews/della-effect.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "ExecYul Body Double",
+    "desc": "ADHD body-doubling focus companion with Mochi.",
+    "url": "https://creativefactoryops-yules.github.io/mochi.adhd/",
+    "platform": "github",
+    "tags": [
+      "adhd",
+      "tool"
+    ],
+    "preview": "previews/execyul-body-double.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "BOT FORGE",
+    "desc": "Telegram-bot builder toolkit.",
+    "url": "https://buildyou-bots.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "bot"
+    ],
+    "preview": "previews/bot-forge.jpg",
+    "status": "Live demo"
+  },
+  {
+    "name": "AI Agent Doll Forge",
+    "desc": "Cyber-mystic BJD summoner + local tarot oracle.",
+    "url": "https://ai-agent-doll-forge-buildyou.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "ai",
+      "doll",
+      "tarot"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "Ollama Model Studio",
+    "desc": "Phone Ollama model chat, pull, create, delete.",
+    "url": "https://ollama-model-studio-buildyou.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "ollama",
+      "termux",
+      "tool"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "Factory Companions",
+    "desc": "Companion dolls on phone Ollama.",
+    "url": "https://creativefactoryops-yules.github.io/factory-companions",
+    "platform": "github",
+    "tags": [
+      "doll",
+      "ollama"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "Creative Factory Dashboard",
+    "desc": "Image studio + terminal dashboard.",
+    "url": "https://creative-factory-dashboard.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "image",
+      "tool"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "APKFORGE",
+    "desc": "App generator + icon studio.",
+    "url": "https://apkforge-enhanced.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "apk",
+      "tool"
+    ],
+    "status": "Live"
+  },
+  {
+    "name": "force-folio",
+    "desc": "Portfolio registry Nova reads live.",
+    "url": "https://force-folio.netlify.app",
+    "platform": "netlify",
+    "tags": [
+      "portfolio"
+    ],
+    "status": "Live"
+  }
+]
